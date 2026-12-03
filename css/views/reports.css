@@ -1,3 +1,8 @@
+.report-filters {
+  position: relative;
+  z-index: 5;
+}
+
 .date-picker-control {
   position: relative;
 }
