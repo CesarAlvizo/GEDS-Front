@@ -2,6 +2,7 @@ import { productService } from '../services/productService.js';
 import { movementService } from '../services/movementService.js';
 import { notify, addOption, makeCell, showEmptyState } from './common.js';
 import { InputSecurity } from '../utils/validators.js';
+import { attachDatePicker } from '../components/datePicker.js';
 
 const form = document.querySelector('#movement-form');
 const typeButtons = [...document.querySelectorAll('#movement-type button')];
@@ -16,6 +17,7 @@ const historyHost = document.querySelector('#movement-history');
 let movementType = 'E';
 const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0,10);
 date.value = localDate;
+attachDatePicker(date, 'Fecha');
 const products = (await productService.getProducts()).filter(product => product.activo);
 products.forEach(product => addOption(productSelect, product.id, `${product.codigo} · ${product.nombre}`));
 const reasons = { E: ['Compra a proveedor','Ajuste autorizado','Devolución'], S: ['Venta','Ajuste autorizado','Merma'] };
