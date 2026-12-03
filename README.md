@@ -1,74 +1,102 @@
 # GEDS — Sistema de Gestión y Control de Inventario
 
-Aplicación web para la administración de inventario de un almacén. GEDS reúne en una sola interfaz la consulta de existencias, el registro de operaciones y la gestión de la información asociada a productos, clientes y proveedores.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=node.js&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-ISC-blue?style=flat-square)
 
-## Funcionalidades
+Aplicación web para la administración de inventario de un almacén. **GEDS** centraliza en una sola interfaz la consulta de existencias, el registro de entradas y salidas, y la gestión de productos, clientes, proveedores y reportes.
 
-- Inicio de sesión y control de acceso a las pantallas internas.
-- Panel de resumen con indicadores del inventario.
-- Consulta, búsqueda, alta y edición de productos.
-- Registro e historial de entradas y salidas.
-- Administración de categorías, unidades, clientes y proveedores.
-- Reportes filtrables y exportación de movimientos a CSV.
-- Interfaz adaptable, tema claro y oscuro, y navegación entre páginas.
+---
 
-## Tecnologías
+## Funcionalidades principales
 
-- HTML5 con páginas independientes y navegación mediante enlaces.
-- CSS3 y Bootstrap 5.3.3.
-- JavaScript vanilla con módulos ES.
-- Node.js para el servidor local de archivos y la API de desarrollo.
-- SQLite en el servidor local; GitHub Pages ofrece una demostración aislada con datos ficticios guardados en el navegador.
+- **Autenticación y control de acceso:** inicio de sesión con protección de rutas internas mediante cookies `HttpOnly` en modo local.
+- **Dashboard:** panel de resumen con indicadores clave del estado del inventario.
+- **Gestión de productos:** consulta, búsqueda, filtrado, alta y edición de artículos.
+- **Movimientos:** registro de entradas y salidas con selector de fecha personalizado e historial reciente.
+- **Catálogos auxiliares:** administración de categorías, unidades, clientes y proveedores.
+- **Reportes y exportación:** filtros por rango de fechas, categoría, producto y tipo de movimiento, con exportación a **CSV**.
+- **Experiencia de usuario:** diseño responsivo, tema claro/oscuro y navegación multipágina.
 
-## Requisitos
+---
 
-- Node.js 22 o posterior (el proyecto usa `node:sqlite`).
+## Stack tecnológico
 
-## Ejecución
+| Capa | Tecnología |
+| :--- | :--- |
+| **Frontend** | HTML5, CSS3, Bootstrap 5.3.3, JavaScript vanilla (ES Modules) |
+| **Backend local** | Node.js 22+ (servidor estático y API de desarrollo) |
+| **Base de datos** | SQLite nativo (`node:sqlite`) en entorno local |
+| **Modo demo (GitHub Pages)** | Almacenamiento aislado en el navegador (`localStorage`) con datos ficticios |
+
+---
+
+## Requisitos y ejecución local
+
+### Requisitos
+- **Node.js 22 o posterior** (necesario para el módulo nativo `node:sqlite`).
+
+### Arranque rápido
 
 ```bash
 npm start
 ```
 
-La aplicación queda disponible en `http://localhost:3000`. Inicia sesión desde esa dirección para que el navegador use la API del mismo servidor. SQLite crea o migra `server/geds.sqlite` en la primera petición autenticada. Este modo local no carga el módulo de datos de demostración.
+La aplicación quedará disponible en `http://localhost:3000`. Inicia sesión desde esa dirección para que el navegador consuma la API del mismo servidor. SQLite crea o migra `server/geds.sqlite` en la primera petición autenticada (sin cargar el módulo de datos de demostración).
 
-El servidor escucha en `localhost` por defecto para limitar el acceso a este equipo. Define `HOST` solo si necesitas exponerlo deliberadamente en una interfaz de red.
+> **Nota de red:** el servidor escucha en `localhost` por defecto para limitar el acceso a tu equipo. Define la variable `HOST` únicamente si necesitas exponerlo de forma deliberada en una interfaz de red.
 
-Al publicar en el dominio predeterminado `*.github.io`, la aplicación activa automáticamente un modo de portafolio: permite explorar y modificar datos inventados, guardados solo en el almacenamiento de ese navegador. No usa ni solicita acceso a SQLite, credenciales o registros locales. El inicio de sesión de demostración no es autenticación real.
+### Inicialización local y variables de entorno
 
-## Inicialización local
+La base local se provisiona con un usuario y un catálogo de farmacia almacenado fuera del código público, en `server/private/`. Tanto esa carpeta como `server/geds.sqlite` y `.env` están excluidos de Git y bloqueados por el servidor estático.
 
-La base local se provisiona con un usuario y un catálogo de farmacia almacenado fuera del código público, en `server/private/`. Esa carpeta y el archivo SQLite están excluidos de Git y el servidor no los publica como archivos estáticos.
+Antes de inicializar una base nueva, configura en tu entorno (puedes basarte en `.env.example`):
+- `FARMA_USERNAME`
+- `FARMA_NAME`
+- `FARMA_INITIAL_PASSWORD`
 
-Antes de inicializar una base nueva, configura `FARMA_USERNAME`, `FARMA_NAME` y `FARMA_INITIAL_PASSWORD` en el entorno de Node. Puedes partir de `.env.example`; `.env` está excluido de Git y bloqueado por el servidor estático. La contraseña se almacena en SQLite usando scrypt y nunca se devuelve por la API. Después de iniciar la base, elimina la variable de contraseña del entorno.
+La contraseña se almacena en SQLite usando `scrypt` y nunca se devuelve por la API. Una vez inicializada la base, elimina la variable de contraseña del entorno.
 
-GitHub Pages solo publica frontend estático: no puede ejecutar este servidor ni acceder a SQLite. Para producción, despliega el backend y la base en un servidor privado y configura el frontend para esa API.
+---
 
-## Base SQLite de demostración
+## Modo portafolio (GitHub Pages) y base de demostración
 
-El repositorio incluye [`demo/geds-demo.sqlite`](demo/geds-demo.sqlite), una base descargable con un esquema compatible y registros inventados para revisar tablas, relaciones, productos y movimientos. No contiene información de FARMACIA TEC ni datos de clientes reales. La cuenta incluida es `demo_admin` y su contraseña de prueba es `DemoGeds2026!`; úsala únicamente con esta base de demostración.
+### GitHub Pages (`*.github.io`)
+GitHub Pages solo publica frontend estático y no puede ejecutar Node.js ni acceder a SQLite. Al detectarse el dominio `*.github.io`, la aplicación activa automáticamente un **modo de portafolio**: permite explorar y modificar datos ficticios guardados únicamente en el navegador, sin credenciales ni registros reales.
 
-Puedes abrir el archivo directamente con [DB Browser for SQLite](https://sqlitebrowser.org/) o consultar la base desde PowerShell con `node` y el módulo `node:sqlite`. Para regenerarla desde los datos de ejemplo versionados, ejecuta:
+### Base SQLite de demostración
+El repositorio incluye [`demo/geds-demo.sqlite`](demo/geds-demo.sqlite), una base descargable con esquema compatible y registros ficticios para inspeccionar tablas, relaciones, productos y movimientos (sin datos de FARMACIA TEC ni clientes reales).
+
+- **Usuario de prueba:** `demo_admin`
+- **Contraseña de prueba:** `DemoGeds2026!` *(uso exclusivo para esta base de demostración)*
+
+Puedes abrirla con [DB Browser for SQLite](https://sqlitebrowser.org/) o regenerarla desde los datos de ejemplo versionados ejecutando:
 
 ```bash
 node scripts/create-demo-database.js
 ```
 
-El servidor local sigue usando `server/geds.sqlite`; nunca lee ni modifica la base de demostración. GitHub Pages tampoco ejecuta SQLite: su modo de portafolio usa datos ficticios en el navegador.
+---
 
 ## Estructura del proyecto
 
 ```text
-├── assets/             Recursos estáticos, como el logotipo
+├── assets/             Recursos estáticos (logotipo e íconos)
 ├── css/                Estilos globales, componentes y vistas
+├── demo/               Base de datos SQLite de demostración
 ├── js/
-│   ├── components/     Componentes de interfaz reutilizables
-│   ├── data/           Adaptador de sesión local
-│   ├── pages/          Lógica de cada pantalla
+│   ├── components/     Componentes reutilizables (p. ej. selector de fecha)
+│   ├── data/           Adaptador de sesión local y datos iniciales
+│   ├── pages/          Lógica específica de cada pantalla
 │   ├── services/       Servicios de autenticación e inventario
-│   └── utils/          Formateo, exportación y utilidades DOM
+│   └── utils/          Formateo, validación, exportación y utilidades DOM
+├── scripts/            Scripts de apoyo (generación de base demo)
 ├── server/             Servidor local y API de desarrollo
-├── index.html          Página de entrada y redirección al inicio de sesión
+├── index.html          Entrada y redirección al inicio de sesión
 ├── login.html          Inicio de sesión
 ├── dashboard.html      Resumen del inventario
 ├── productos.html      Catálogo de productos
@@ -78,12 +106,15 @@ El servidor local sigue usando `server/geds.sqlite`; nunca lee ni modifica la ba
 └── catalogos.html      Catálogos auxiliares
 ```
 
-## Configuración de API
+---
 
-La configuración de la API está en `js/config.js` y usa `/api` en el mismo origen. Las sesiones viajan en una cookie `HttpOnly`; no se almacenan tokens Bearer en `localStorage`. La especificación está en [API_SPECIFICATION.md](API_SPECIFICATION.md).
+## Documentación adicional
 
-La descripción de los controles y límites actuales está en [SECURITY.md](SECURITY.md).
+- **Configuración de API:** definida en `js/config.js` usando `/api` en el mismo origen, con sesiones mediante cookie `HttpOnly` (sin tokens Bearer en `localStorage`). Consulta la especificación completa en [API_SPECIFICATION.md](API_SPECIFICATION.md).
+- **Seguridad:** revisa los controles y límites actuales en [SECURITY.md](SECURITY.md).
+
+---
 
 ## Créditos
 
-Desarrollado para el Instituto Tecnológico de Aguascalientes.
+Desarrollado para el **Instituto Tecnológico de Aguascalientes**.
