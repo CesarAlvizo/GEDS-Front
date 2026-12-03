@@ -9,7 +9,7 @@ export const CONFIG = {
     fullName: 'Sistema Web de Gestión y Control de Inventario',
     institution: 'Instituto Tecnológico de Aguascalientes',
     version: '1.0.0',
-    date: '10/11/2026',
+    date: '29/11/2026',
     legend: 'GEDS · Sistema Web de Gestión y Control de Inventario · Instituto Tecnológico de Aguascalientes'
   },
   // Demo en Pages; SQLite en localhost.

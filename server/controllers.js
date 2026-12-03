@@ -83,8 +83,10 @@ export const ProductController = {
 
 export const MovementController = {
   async getAll(req, res, searchParams, sendJson) {
-    const fromDate = searchParams.get('fromDate') || '';
-    const toDate = searchParams.get('toDate') || '';
+    const { fromDate, toDate } = Validators.validateDateRange(
+      searchParams.get('fromDate'),
+      searchParams.get('toDate')
+    );
     const pid = searchParams.get('pid') || '';
     const tipo = searchParams.get('tipo') || '';
     const usuario_id = req.user?.id || searchParams.get('usuario_id') || '';

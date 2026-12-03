@@ -15,6 +15,17 @@ const ALPHANUMERIC_CODE_REGEX = /^[a-zA-Z0-9_\-\.]+$/;
 
 const SAFE_ALPHANUMERIC_TEXT_REGEX = /^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s\-_.,#()]+$/;
 
+function isValidIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date.getUTCFullYear() === year
+    && date.getUTCMonth() === month - 1
+    && date.getUTCDate() === day;
+}
+
 export const Validators = {
   sanitizeString(val) {
     if (val === null || val === undefined) return '';
@@ -24,6 +35,21 @@ export const Validators = {
   hasSqlInjectionPattern(val) {
     if (!val || typeof val !== 'string') return false;
     return SQLI_REGEX.test(val);
+  },
+
+  validateDateRange(fromDate, toDate) {
+    const from = this.sanitizeString(fromDate);
+    const to = this.sanitizeString(toDate);
+    if (from && !isValidIsoDate(from)) {
+      throw new ValidationError('La fecha "Desde" no es válida');
+    }
+    if (to && !isValidIsoDate(to)) {
+      throw new ValidationError('La fecha "Hasta" no es válida');
+    }
+    if (from && to && from > to) {
+      throw new ValidationError('La fecha "Desde" debe ser anterior o igual a la fecha "Hasta"');
+    }
+    return { fromDate: from, toDate: to };
   },
 
   assertSafeText(val, fieldName, isStrictCode = false) {
@@ -166,8 +192,10 @@ export const Validators = {
       errors.cant = 'La cantidad debe ser un número positivo mayor a 0';
     }
 
-    const fecha = this.sanitizeString(body.fecha) || new Date().toISOString().slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+    const now = new Date();
+    const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const fecha = this.sanitizeString(body.fecha) || localToday;
+    if (!isValidIsoDate(fecha)) {
       errors.fecha = 'El formato de fecha debe ser AAAA-MM-DD';
     }
 

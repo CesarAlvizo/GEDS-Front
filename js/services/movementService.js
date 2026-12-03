@@ -1,6 +1,7 @@
 import { productService } from './productService.js';
 import { apiClient } from './apiClient.js';
 import { CONFIG } from '../config.js';
+import { InputSecurity } from '../utils/validators.js';
 
 class MovementService {
   async getMovements(filters = {}) {
@@ -13,6 +14,8 @@ class MovementService {
     const productsById = new Map(products.map(product => [String(product.id), product]));
 
     const { fromDate, toDate, category, pid, tipo } = filters;
+    const dateRange = InputSecurity.validateDateRange(fromDate, toDate);
+    if (!dateRange.valid) throw new Error(dateRange.message);
 
     return list.filter(m => {
       const p = productsById.get(String(m.pid));
