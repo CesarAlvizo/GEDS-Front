@@ -27,8 +27,8 @@ form.addEventListener('submit', async event => {
     desc: { required: false, maxLength: 500 },
     costo: { required: false, type: 'number', min: 0 },
     precio: { required: false, type: 'number', min: 0 },
-    stock: { required: false, type: 'number', min: 0 },
-    min: { required: true, type: 'number', min: 0 }
+    stock: { required: false, type: 'number', min: 0, integer: true },
+    min: { required: true, type: 'number', min: 0, integer: true }
   };
 
   for (const [fieldName, rules] of Object.entries(fieldRules)) {

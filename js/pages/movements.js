@@ -55,7 +55,7 @@ form.addEventListener('submit', async event => {
   const product = await productService.getProductById(selectedPid);
   if (!product) { error.textContent = 'Selecciona un producto válido.'; return; }
 
-  const qtyValidation = InputSecurity.validateField(quantity, { required: true, type: 'number', min: 0.01 });
+  const qtyValidation = InputSecurity.validateField(quantity, { required: true, type: 'number', min: 1, integer: true });
   if (!qtyValidation.valid) {
     quantity.classList.add('err');
     error.textContent = qtyValidation.message;

@@ -34,7 +34,7 @@ export const InputSecurity = {
   validateField(inputElement, options = {}) {
     const rawValue = inputElement.value ?? '';
     const cleanValue = this.sanitize(rawValue);
-    const { required = false, type = 'text', maxLength = 150, min = null, max = null } = options;
+    const { required = false, type = 'text', maxLength = 150, min = null, max = null, integer = false } = options;
 
     if (required && !cleanValue) {
       return { valid: false, message: 'Este campo es obligatorio' };
@@ -44,10 +44,13 @@ export const InputSecurity = {
       return { valid: false, message: `No puede superar ${maxLength} caracteres` };
     }
 
-    if (type === 'number') {
+    if (type === 'number' && cleanValue !== '') {
       const num = Number(cleanValue);
       if (isNaN(num)) {
         return { valid: false, message: 'Debe ingresar un valor numérico válido' };
+      }
+      if (integer && !Number.isInteger(num)) {
+        return { valid: false, message: 'Debe ingresar un número entero válido' };
       }
       if (min !== null && num < min) {
         return { valid: false, message: `El valor no puede ser menor a ${min}` };

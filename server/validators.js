@@ -152,10 +152,10 @@ export const Validators = {
     if (isNaN(precio) || precio < 0) errors.precio = 'El precio debe ser un número mayor o igual a 0';
 
     const stock = Number(body.stock);
-    if (isNaN(stock) || stock < 0) errors.stock = 'El stock debe ser un número mayor o igual a 0';
+    if (isNaN(stock) || stock < 0 || !Number.isInteger(stock)) errors.stock = 'El stock debe ser un número entero mayor o igual a 0';
 
     const min = Number(body.min ?? body.stock_minimo);
-    if (isNaN(min) || min < 0) errors.min = 'El stock mínimo debe ser un número mayor o igual a 0';
+    if (isNaN(min) || min < 0 || !Number.isInteger(min)) errors.min = 'El stock mínimo debe ser un número entero mayor o igual a 0';
 
     if (Object.keys(errors).length > 0) {
       throw new ValidationError('Datos del producto inválidos o sospechosos', errors);
@@ -188,8 +188,8 @@ export const Validators = {
     }
 
     const cant = Number(body.cant);
-    if (isNaN(cant) || cant <= 0) {
-      errors.cant = 'La cantidad debe ser un número positivo mayor a 0';
+    if (isNaN(cant) || cant <= 0 || !Number.isInteger(cant)) {
+      errors.cant = 'La cantidad debe ser un número entero positivo mayor a 0';
     }
 
     const now = new Date();
